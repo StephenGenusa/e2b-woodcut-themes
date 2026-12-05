@@ -1,0 +1,11 @@
+.venv/
+build/
+shots/
+scratch/
+backup/
+__pycache__/
+.superpowers/
+.pytest_cache/
+*.pyc
+# Easy2Boot stock launchers copied from the stick
+QEMU_MENU_TEST*

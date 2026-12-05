@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="600" viewBox="0 0 800 600">
+<defs>
+<filter id="paperGrain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="4" result="tooth"/>
+  <feColorMatrix in="tooth" type="matrix" result="toothC"
+    values="0 0 0 0 0.42  0 0 0 0 0.35  0 0 0 0 0.25  0.36 0 0 0 -0.15"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="3" seed="17" result="mott"/>
+  <feColorMatrix in="mott" type="matrix" result="mottC"
+    values="0 0 0 0 0.50  0 0 0 0 0.42  0 0 0 0 0.30  0.16 0 0 0 -0.06"/>
+  <feMerge><feMergeNode in="mottC"/><feMergeNode in="toothC"/></feMerge>
+</filter>
+<filter id="paperFibre" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.010 0.30" numOctaves="2" seed="9" result="f"/>
+  <feColorMatrix in="f" type="matrix"
+    values="0 0 0 0 0.50  0 0 0 0 0.42  0 0 0 0 0.30  0.13 0 0 0 -0.06"/>
+</filter>
+<filter id="ink" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="wob"/>
+  <feDisplacementMap in="SourceGraphic" in2="wob" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="2" result="edge"/>
+  <feDisplacementMap in="w1" in2="edge" scale="1.15" xChannelSelector="R" yChannelSelector="G" result="w2"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="13" result="sp"/>
+  <feColorMatrix in="sp" type="matrix" result="spm"
+    values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -34 0 0 0 28.2"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.32 0.22" numOctaves="2" seed="21" result="mt"/>
+  <feColorMatrix in="mt" type="matrix" result="mtm"
+    values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.7 0 0 0 1.42"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="31" result="st"/>
+  <feColorMatrix in="st" type="matrix" result="stm"
+    values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.45 0 0 0 1.27"/>
+  <feComposite in="spm" in2="mtm" operator="arithmetic" k1="1" result="m1"/>
+  <feComposite in="m1" in2="stm" operator="arithmetic" k1="1" result="mask"/>
+  <feComposite in="w2" in2="mask" operator="in"/>
+</filter>
+<filter id="inkLight" x="-3%" y="-10%" width="106%" height="120%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="3" result="edge"/>
+  <feDisplacementMap in="SourceGraphic" in2="edge" scale="0.9" xChannelSelector="R" yChannelSelector="G" result="w"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="19" result="sp"/>
+  <feColorMatrix in="sp" type="matrix" result="spm"
+    values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -22 0 0 0 15.4"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.03 0.08" numOctaves="2" seed="23" result="mt"/>
+  <feColorMatrix in="mt" type="matrix" result="mtm"
+    values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.2 0 0 0 1.62"/>
+  <feComposite in="spm" in2="mtm" operator="arithmetic" k1="1" result="mask"/>
+  <feComposite in="w" in2="mask" operator="in"/>
+</filter>
+<filter id="rough"><feTurbulence baseFrequency="0.6" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="5" height="2.2" fill="currentColor"/></pattern>
+<pattern id="hatchFine" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><rect width="3.4" height="1.1" fill="currentColor"/></pattern>
+<pattern id="hatchH" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.6" fill="currentColor"/></pattern>
+</defs>
+<!-- shared defs only; see build_images.compose() -->
+</svg>

@@ -1,0 +1,14 @@
+{
+  "themes": [
+    {"id": "c1", "name": "Machine Heart", "ink": "#161616", "accent": "#2f6f6a", "paper": "#f3ebd8",
+     "hl_bar": "#2f6f6a", "hl_text": "#f3ebd8", "help_text": "#555555"},
+    {"id": "d", "name": "Orbital Horizon", "ink": "#1b2a3a", "accent": "#a87b22", "paper": "#efe6d0",
+     "hl_bar": "#1b2a3a", "hl_text": "#f3d38a", "help_text": "#55606b"},
+    {"id": "e", "name": "Brass Orbit Core", "ink": "#1b2a3a", "accent": "#a87b22", "paper": "#efe6d0",
+     "hl_bar": "#a87b22", "hl_text": "#161616", "help_text": "#55606b"}
+  ],
+  "layout": {
+    "800":  {"rstart": 3, "menuw": 62, "topstart": 6, "noitems": 24, "tophelp": 31},
+    "1024": {"rstart": 3, "menuw": 78, "topstart": 8, "noitems": 32, "tophelp": 41}
+  }
+}

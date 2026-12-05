@@ -1,0 +1,172 @@
+<h2>Startup splash: artwork, name, loading bar</h2><p class="subtitle">The splash uses the same layout as that theme's menu, so when loading finishes the menu appears over the cream side and the artwork stays where it is.</p>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.10 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+    <filter id="fibre" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.25" numOctaves="2" seed="9"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.42  0 0 0 0 0.3  0 0 0 0.07 0"/>
+    </filter>
+    <filter id="rough"><feTurbulence baseFrequency="0.6" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="5" height="2.2" fill="currentColor"/></pattern>
+    <pattern id="hatchFine" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><rect width="3.4" height="1.1" fill="currentColor"/></pattern>
+    <pattern id="hatchH" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.6" fill="currentColor"/></pattern>
+    <g id="tooth"><rect x="-14" y="-152" width="28" height="30"/></g>
+    <g id="teeth12">
+      <use href="#tooth"/><use href="#tooth" transform="rotate(30)"/><use href="#tooth" transform="rotate(60)"/><use href="#tooth" transform="rotate(90)"/>
+      <use href="#tooth" transform="rotate(120)"/><use href="#tooth" transform="rotate(150)"/><use href="#tooth" transform="rotate(180)"/><use href="#tooth" transform="rotate(210)"/>
+      <use href="#tooth" transform="rotate(240)"/><use href="#tooth" transform="rotate(270)"/><use href="#tooth" transform="rotate(300)"/><use href="#tooth" transform="rotate(330)"/>
+    </g>
+  </defs>
+</svg>
+<style>
+  .scr{width:100%;aspect-ratio:4/3;display:block;border-radius:4px;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+  .cards{grid-template-columns:1fr !important}
+  @media (min-width:1300px){.cards{grid-template-columns:1fr 1fr !important}}
+  .mono{font-family:"Courier New",ui-monospace,monospace;font-size:15px}
+</style>
+<div class="cards">
+<div class="card" data-choice="s0" onclick="toggleSelect(this)"><div class="card-image"><svg class="scr" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f3ebd8" filter="url(#paper)"/>
+  <rect width="800" height="600" filter="url(#fibre)"/>
+  <text x="230" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="46" letter-spacing="9" fill="#161616">EASY2BOOT</text>
+  <line x1="80" y1="276" x2="380" y2="276" stroke="#161616" stroke-width="0.8"/>
+  <text x="230" y="300" text-anchor="middle" class="mono" font-size="12" letter-spacing="4" fill="#2f6f6a">MULTIBOOT · v2.29</text>
+  <rect x="110" y="352" width="240" height="10" fill="none" stroke="#161616" stroke-width="1.2"/>
+  <rect x="113" y="355" width="150" height="4" fill="#2f6f6a"/>
+  <text x="230" y="386" text-anchor="middle" class="mono" font-size="11" letter-spacing="2" fill="#161616" opacity=".6">LOADING MENU</text>
+  <g filter="url(#rough)">
+    <path d="M478 0 H800 V600 H462 Q478 300 478 0Z" fill="#161616"/>
+    <!-- bus traces: parallel bundles leaving the chip, 45-degree bends, vias -->
+    <g fill="none" stroke="#f3ebd8" stroke-width="2" stroke-linejoin="round">
+      <!-- top bus -->
+      <path d="M620 200 V120 L650 90 H800"/><path d="M632 200 V126 L660 98 H800"/><path d="M644 200 V132 L670 106 H800"/>
+      <path d="M656 200 V150 L690 116 H760"/>
+      <!-- bottom bus -->
+      <path d="M620 400 V480 L650 510 H800"/><path d="M632 400 V474 L660 502 H800"/><path d="M644 400 V468 L670 494 H800"/>
+      <path d="M656 400 V450 L690 484 H760"/>
+      <!-- left bus fans to block edge -->
+      <path d="M540 288 H510 L490 268 V60"/><path d="M540 300 H500 L482 318 V540"/>
+      <!-- right short runs -->
+      <path d="M740 288 H800"/><path d="M740 300 H770 L790 320 V420"/><path d="M740 312 H760 L776 328 V380"/>
+    </g>
+    <!-- vias: ring pads -->
+    <g fill="#161616" stroke="#2f6f6a" stroke-width="3">
+      <circle cx="760" cy="116" r="6"/><circle cx="760" cy="484" r="6"/><circle cx="790" cy="420" r="6"/><circle cx="776" cy="380" r="6"/>
+      <circle cx="490" cy="60" r="6"/><circle cx="482" cy="540" r="6"/>
+    </g>
+    <g fill="#f3ebd8"><circle cx="760" cy="116" r="2"/><circle cx="760" cy="484" r="2"/><circle cx="790" cy="420" r="2"/><circle cx="776" cy="380" r="2"/><circle cx="490" cy="60" r="2"/><circle cx="482" cy="540" r="2"/></g>
+    <!-- gear + chip -->
+    <g transform="translate(640 300)">
+      <g fill="#2f6f6a"><circle r="128"/><use href="#teeth12"/></g>
+      <circle r="128" fill="url(#hatch)" style="color:#161616" opacity=".35"/>
+      <circle r="98" fill="#161616"/>
+      <g stroke="#f3ebd8" stroke-width="3">
+        <line x1="-40" y1="-75" x2="-40" y2="75"/><line x1="-20" y1="-75" x2="-20" y2="75"/><line x1="0" y1="-75" x2="0" y2="75"/><line x1="20" y1="-75" x2="20" y2="75"/><line x1="40" y1="-75" x2="40" y2="75"/>
+        <line x1="-75" y1="-40" x2="75" y2="-40"/><line x1="-75" y1="-20" x2="75" y2="-20"/><line x1="-75" y1="0" x2="75" y2="0"/><line x1="-75" y1="20" x2="75" y2="20"/><line x1="-75" y1="40" x2="75" y2="40"/>
+      </g>
+      <rect x="-55" y="-55" width="110" height="110" fill="#f3ebd8"/>
+      <rect x="-45" y="-45" width="90" height="90" fill="#161616"/>
+      <rect x="-45" y="-45" width="90" height="90" fill="url(#hatchFine)" style="color:#f3ebd8" opacity=".45"/>
+      <rect x="-20" y="-20" width="40" height="40" fill="#2f6f6a"/>
+      <circle cx="-34" cy="-34" r="4" fill="#f3ebd8"/>
+    </g>
+    <!-- a few traces break out of the block onto the paper -->
+    <g fill="none" stroke="#161616" stroke-width="2"><path d="M470 150 H448 L436 162 V200"/><path d="M468 440 H446 L434 428 V400"/></g>
+    <g fill="#f3ebd8" stroke="#2f6f6a" stroke-width="3"><circle cx="436" cy="204" r="5"/><circle cx="434" cy="396" r="5"/></g>
+  </g>
+</svg></div><div class="card-body"><h3>C1 · Machine Heart</h3></div></div>
+<div class="card" data-choice="s1" onclick="toggleSelect(this)"><div class="card-image"><svg class="scr" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#efe6d0" filter="url(#paper)"/>
+  <rect width="800" height="600" filter="url(#fibre)"/>
+  <text x="230" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="46" letter-spacing="9" fill="#1b2a3a">EASY2BOOT</text>
+  <line x1="80" y1="276" x2="380" y2="276" stroke="#1b2a3a" stroke-width="0.8"/>
+  <text x="230" y="300" text-anchor="middle" class="mono" font-size="12" letter-spacing="4" fill="#a87b22">MULTIBOOT · v2.29</text>
+  <rect x="110" y="352" width="240" height="10" fill="none" stroke="#1b2a3a" stroke-width="1.2"/>
+  <rect x="113" y="355" width="150" height="4" fill="#a87b22"/>
+  <text x="230" y="386" text-anchor="middle" class="mono" font-size="11" letter-spacing="2" fill="#1b2a3a" opacity=".6">LOADING MENU</text>
+  <g filter="url(#rough)">
+    <clipPath id="rightD"><rect x="450" y="0" width="350" height="600"/></clipPath>
+    <g clip-path="url(#rightD)">
+      <!-- night sky block -->
+      <path d="M470 0 H800 V600 H455 Q470 300 470 0Z" fill="#1b2a3a"/>
+      <!-- star field: small carved crosses and dots -->
+      <g fill="#efe6d0">
+        <circle cx="520" cy="60" r="1.6"/><circle cx="600" cy="40" r="1.2"/><circle cx="700" cy="70" r="1.8"/><circle cx="770" cy="30" r="1.2"/>
+        <circle cx="560" cy="150" r="1.2"/><circle cx="745" cy="140" r="1.4"/><circle cx="505" cy="230" r="1.4"/><circle cx="785" cy="210" r="1.2"/>
+        <path d="M650 120 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z"/><path d="M530 110 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/>
+      </g>
+      <!-- concentric orbit rings centred far below-right, as engraved arcs -->
+      <g fill="none" stroke="#a87b22" stroke-width="1.6">
+        <circle cx="800" cy="640" r="250"/><circle cx="800" cy="640" r="310"/><circle cx="800" cy="640" r="380"/><circle cx="800" cy="640" r="460"/>
+      </g>
+      <!-- nodes on the rings, linked like a network -->
+      <g fill="none" stroke="#efe6d0" stroke-width="1.2" stroke-dasharray="3 4">
+        <path d="M583 515 L609 396 L658 288 L760 182"/><path d="M609 396 L746 335"/><path d="M509 396 L609 396"/>
+      </g>
+      <g fill="#a87b22" stroke="#efe6d0" stroke-width="2">
+        <circle cx="583" cy="515" r="6"/><circle cx="609" cy="396" r="8"/><circle cx="658" cy="288" r="7"/><circle cx="746" cy="335" r="5"/><circle cx="760" cy="182" r="6"/><circle cx="509" cy="396" r="6"/>
+      </g>
+      <!-- planet limb -->
+      <circle cx="800" cy="640" r="200" fill="#efe6d0"/>
+      <circle cx="800" cy="640" r="200" fill="url(#hatchH)" style="color:#1b2a3a" opacity=".55"/>
+      <!-- carved terminator: solid navy on the far side -->
+      <path d="M520 760 A240 240 0 0 1 760 520 A190 240 0 0 0 600 760Z" fill="#1b2a3a" opacity=".0"/>
+      <g fill="none" stroke="#1b2a3a" stroke-width="3">
+        <path d="M612 575 Q700 545 800 548"/><path d="M603 620 Q700 590 800 592"/><path d="M606 668 Q700 640 800 640"/>
+      </g>
+      <circle cx="800" cy="640" r="200" fill="none" stroke="#a87b22" stroke-width="5"/>
+      <!-- brass sun -->
+      <circle cx="560" cy="110" r="26" fill="#a87b22"/>
+      <circle cx="560" cy="110" r="34" fill="none" stroke="#a87b22" stroke-width="1.2"/>
+    </g>
+  </g>
+</svg></div><div class="card-body"><h3>D · Orbital Horizon</h3></div></div>
+<div class="card" data-choice="s2" onclick="toggleSelect(this)"><div class="card-image"><svg class="scr" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#efe6d0" filter="url(#paper)"/>
+  <rect width="800" height="600" filter="url(#fibre)"/>
+  <text x="230" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="46" letter-spacing="9" fill="#1b2a3a">EASY2BOOT</text>
+  <line x1="80" y1="276" x2="380" y2="276" stroke="#1b2a3a" stroke-width="0.8"/>
+  <text x="230" y="300" text-anchor="middle" class="mono" font-size="12" letter-spacing="4" fill="#a87b22">MULTIBOOT · v2.29</text>
+  <rect x="110" y="352" width="240" height="10" fill="none" stroke="#1b2a3a" stroke-width="1.2"/>
+  <rect x="113" y="355" width="150" height="4" fill="#a87b22"/>
+  <text x="230" y="386" text-anchor="middle" class="mono" font-size="11" letter-spacing="2" fill="#1b2a3a" opacity=".6">LOADING MENU</text>
+  <g filter="url(#rough)">
+    <path d="M478 0 H800 V600 H462 Q478 300 478 0Z" fill="#1b2a3a"/>
+    <!-- woodblock rays from the core -->
+    <clipPath id="blkE"><path d="M478 0 H800 V600 H462 Q478 300 478 0Z"/></clipPath>
+    <g clip-path="url(#blkE)" fill="#efe6d0" opacity=".13">
+      <path d="M640 300 L800 0 L800 60Z"/><path d="M640 300 L800 180 L800 230Z"/><path d="M640 300 L800 370 L800 420Z"/><path d="M640 300 L800 560 L800 600 L780 600Z"/>
+      <path d="M640 300 L560 600 L520 600Z"/><path d="M640 300 L470 380 L470 430Z"/><path d="M640 300 L470 150 L470 200Z"/><path d="M640 300 L560 0 L600 0Z"/>
+    </g>
+    <!-- tilted orbit rings -->
+    <g fill="none">
+      <ellipse cx="640" cy="300" rx="150" ry="58" transform="rotate(-28 640 300)" stroke="#a87b22" stroke-width="4"/>
+      <ellipse cx="640" cy="300" rx="150" ry="58" transform="rotate(28 640 300)" stroke="#a87b22" stroke-width="4"/>
+      <ellipse cx="640" cy="300" rx="150" ry="58" transform="rotate(90 640 300)" stroke="#efe6d0" stroke-width="1.4" stroke-dasharray="6 5"/>
+    </g>
+    <!-- nodes riding the rings -->
+    <g fill="#efe6d0" stroke="#a87b22" stroke-width="2.5">
+      <circle cx="771" cy="230" r="7"/><circle cx="509" cy="370" r="7"/><circle cx="530" cy="215" r="6"/><circle cx="750" cy="385" r="6"/><circle cx="640" cy="150" r="5"/>
+    </g>
+    <!-- chip -->
+    <g transform="translate(640 300)">
+      <g stroke="#efe6d0" stroke-width="2.6">
+        <line x1="-24" y1="-52" x2="-24" y2="52"/><line x1="-8" y1="-52" x2="-8" y2="52"/><line x1="8" y1="-52" x2="8" y2="52"/><line x1="24" y1="-52" x2="24" y2="52"/>
+        <line x1="-52" y1="-24" x2="52" y2="-24"/><line x1="-52" y1="-8" x2="52" y2="-8"/><line x1="-52" y1="8" x2="52" y2="8"/><line x1="-52" y1="24" x2="52" y2="24"/>
+      </g>
+      <rect x="-38" y="-38" width="76" height="76" fill="#efe6d0"/>
+      <rect x="-31" y="-31" width="62" height="62" fill="#1b2a3a"/>
+      <rect x="-31" y="-31" width="62" height="62" fill="url(#hatchFine)" style="color:#efe6d0" opacity=".4"/>
+      <rect x="-13" y="-13" width="26" height="26" fill="#a87b22"/>
+    </g>
+    <!-- bus traces off the right edge, as in C -->
+    <g fill="none" stroke="#efe6d0" stroke-width="2"><path d="M560 70 L590 40 H800"/><path d="M590 80 L612 58 H800"/><path d="M560 530 L590 560 H800"/><path d="M590 520 L612 542 H800"/></g>
+    <g fill="#a87b22" stroke="#efe6d0" stroke-width="1.5"><circle cx="560" cy="70" r="5"/><circle cx="590" cy="80" r="5"/><circle cx="560" cy="530" r="5"/><circle cx="590" cy="520" r="5"/></g>
+  </g>
+</svg></div><div class="card-body"><h3>E · Brass Orbit Core</h3></div></div>
+</div>

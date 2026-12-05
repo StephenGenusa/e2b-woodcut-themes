@@ -1,0 +1,7 @@
+# E2B themes (build_agfm.py): this block replaces the 4 sample_slack lines.
+# Every other line of this file is a verbatim copy of agFM's startup_default.cfg.
+@@PICK@@
+if $EFI64; then export theme=(${user})/boot/grubfm/themes/e2b_${e2b_theme}/fmefi64.txt; fi
+if $EFI32; then export theme=(${user})/boot/grubfm/themes/e2b_${e2b_theme}/fmefi32.txt; fi
+if $MBR; then export theme=(${user})/boot/grubfm/themes/e2b_${e2b_theme}/fmmbr.txt; fi
+export theme_fm=$theme
